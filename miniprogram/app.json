@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/publish/publish",
+    "pages/search/search",
+    "pages/chat/chat",
+    "pages/chat-detail/chat-detail",
+    "pages/user/user",
+    "pages/auth/auth",
+    "pages/my-goods/my-goods",
+    "pages/favorites/favorites"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "校园二手",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#07c160",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "images/home.png", "selectedIconPath": "images/home-active.png" },
+      { "pagePath": "pages/publish/publish", "text": "发布", "iconPath": "images/publish.png", "selectedIconPath": "images/publish-active.png" },
+      { "pagePath": "pages/chat/chat", "text": "消息", "iconPath": "images/chat.png", "selectedIconPath": "images/chat-active.png" },
+      { "pagePath": "pages/user/user", "text": "我的", "iconPath": "images/user.png", "selectedIconPath": "images/user-active.png" }
+    ]
+  }
+}

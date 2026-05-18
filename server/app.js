@@ -1,0 +1,12 @@
+const express = require('express');
+const cors = require('cors');
+const { port } = require('./config');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use('/uploads', express.static('uploads'));
+
+app.get('/api/ping', (req, res) => res.json({ ok: true }));
+
+app.listen(port, () => console.log(`Server running on port ${port}`));
