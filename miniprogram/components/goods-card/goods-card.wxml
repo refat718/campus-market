@@ -1,0 +1,10 @@
+<view class="card" bindtap="onTap">
+  <image class="thumb" src="{{goods.images[0]}}" mode="widthFix" lazy-load />
+  <view class="info">
+    <view class="title">{{goods.title}}</view>
+    <view class="bottom-row">
+      <view class="price">¥{{goods.price}}</view>
+      <view class="seller">{{goods.seller_name}}</view>
+    </view>
+  </view>
+</view>
