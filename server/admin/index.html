@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园二手 — 认证审核</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, sans-serif; background:#f5f5f5; padding:16px; }
+  h1 { font-size:20px; margin-bottom:16px; text-align:center; }
+  .card { background:#fff; border-radius:12px; padding:16px; margin-bottom:12px; }
+  .card img { width:100%; max-height:400px; object-fit:contain; border-radius:8px; margin:8px 0; background:#eee; }
+  .card .meta { font-size:14px; color:#666; margin:4px 0; }
+  .card .actions { display:flex; gap:8px; margin-top:12px; }
+  .btn { flex:1; padding:12px; border:none; border-radius:8px; font-size:16px; color:#fff; }
+  .btn-approve { background:#07c160; }
+  .btn-reject { background:#ff4d4f; }
+  .empty { text-align:center; color:#999; padding:40px; }
+  .loading { text-align:center; padding:20px; color:#666; }
+</style>
+</head>
+<body>
+  <h1>认证审核</h1>
+  <div id="container"><div class="loading">加载中...</div></div>
+<script>
+const API = '/api/admin';
+let token = '';
+
+function login() {
+  const t = prompt('请输入管理员 Token（登录后在小程序控制台获取）:');
+  if (t) { token = t; loadList(); }
+  else { document.getElementById('container').innerHTML = '<div class="empty">需要登录才能审核 <br><button class="btn btn-approve" style="margin-top:12px" onclick="login()">登录</button></div>'; }
+}
+
+async function loadList() {
+  try {
+    const res = await fetch(API + '/verifications', { headers: { Authorization: 'Bearer ' + token } });
+    const json = await res.json();
+    if (json.code !== 0) { alert(json.msg); return; }
+    const list = json.data;
+    if (list.length === 0) {
+      document.getElementById('container').innerHTML = '<div class="empty">暂无待审核认证 🎉</div>';
+    } else {
+      document.getElementById('container').innerHTML = list.map(u => `
+        <div class="card" id="card-${u.id}">
+          <div class="meta"><b>${u.nickname || '未设置昵称'}</b></div>
+          <div class="meta">学校: ${u.school || '-'} | 学号: ${u.student_id || '-'}</div>
+          <img src="${u.verify_image}" alt="学生证照片" onerror="this.alt='图片加载失败'">
+          <div class="actions">
+            <button class="btn btn-reject" onclick="review(${u.id},'reject')">拒绝</button>
+            <button class="btn btn-approve" onclick="review(${u.id},'approve')">通过</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  } catch(e) { document.getElementById('container').innerHTML = '<div class="empty">加载失败: ' + e.message + '</div>'; }
+}
+
+async function review(userId, action) {
+  if (!confirm('确定要' + (action === 'approve' ? '通过' : '拒绝') + '此认证吗？')) return;
+  const res = await fetch(API + '/verifications/' + userId + '/review', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+    body: JSON.stringify({ action }),
+  });
+  const json = await res.json();
+  alert(json.msg);
+  if (json.code === 0) { document.getElementById('card-' + userId).remove(); }
+}
+
+login();
+</script>
+</body>
+</html>

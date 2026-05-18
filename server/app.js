@@ -1,3 +1,4 @@
+const http = require('http');
 const express = require('express');
 const cors = require('cors');
 const { port } = require('./config');
@@ -23,5 +24,14 @@ app.use('/api/user', require('./routes/user'));
 app.use('/api/goods', require('./routes/goods'));
 app.use('/api/favorites', require('./routes/favorite'));
 app.use('/api/comments', require('./routes/comment'));
+app.use('/api/messages', require('./routes/message'));
+app.use('/api/admin', require('./routes/admin'));
+app.use('/admin', express.static('admin'));
 
-app.listen(port, () => console.log(`Server running on port ${port}`));
+const setupWS = require('./socket');
+
+const server = http.createServer(app);
+const ws = setupWS(server);
+app.set('ws', ws);
+
+server.listen(port, () => console.log(`Server running on port ${port}`));
