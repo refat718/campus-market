@@ -19,5 +19,6 @@ app.get('/api/db-test', async (req, res) => {
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/categories', require('./routes/category'));
 app.use('/api/upload', require('./routes/upload'));
+app.use('/api/user', require('./routes/user'));
 
 app.listen(port, () => console.log(`Server running on port ${port}`));
