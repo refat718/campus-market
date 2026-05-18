@@ -22,5 +22,6 @@ app.use('/api/upload', require('./routes/upload'));
 app.use('/api/user', require('./routes/user'));
 app.use('/api/goods', require('./routes/goods'));
 app.use('/api/favorites', require('./routes/favorite'));
+app.use('/api/comments', require('./routes/comment'));
 
 app.listen(port, () => console.log(`Server running on port ${port}`));
