@@ -1,0 +1,4 @@
+{
+  "usingComponents": { "empty-state": "/components/empty-state/empty-state" },
+  "navigationBarTitleText": "我发布的"
+}

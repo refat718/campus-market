@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="item" wx:for="{{list}}" wx:key="id"
+        bindtap="e => wx.navigateTo({ url: '/pages/detail/detail?id=' + item.goods_id })">
+    <image class="thumb" src="{{item.images[0]}}" mode="aspectFill" />
+    <view class="info">
+      <view class="title">{{item.title}}</view>
+      <view class="price">¥{{item.price}}</view>
+      <view class="status {{item.status === 'sold' ? 'sold' : ''}}">
+        {{item.status === 'on_sale' ? '在售' : item.status === 'sold' ? '已售出' : '已下架'}}
+      </view>
+    </view>
+  </view>
+  <empty-state wx:if="{{!loading && list.length === 0}}" text="还没有收藏" icon="⭐" />
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>

@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'on_sale' ? 'active' : ''}}" data-tab="on_sale" bindtap="switchTab">在售</view>
+    <view class="tab {{tab === 'sold' ? 'active' : ''}}" data-tab="sold" bindtap="switchTab">已售出</view>
+    <view class="tab {{tab === 'off_shelf' ? 'active' : ''}}" data-tab="off_shelf" bindtap="switchTab">已下架</view>
+  </view>
+
+  <view class="list">
+    <view class="item" wx:for="{{goodsList}}" wx:key="id">
+      <image class="thumb" src="{{item.images[0]}}" mode="aspectFill" />
+      <view class="info">
+        <view class="title">{{item.title}}</view>
+        <view class="price">¥{{item.price}}</view>
+        <view class="actions" wx:if="{{tab === 'on_sale'}}">
+          <button class="btn sold-btn" data-id="{{item.id}}" bindtap="markSold">标记售出</button>
+          <button class="btn off-btn" data-id="{{item.id}}" bindtap="offShelf">下架</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!loading && goodsList.length === 0}}" text="暂无商品" />
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+</view>

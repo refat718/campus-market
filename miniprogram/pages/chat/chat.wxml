@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="chat-item" wx:for="{{conversations}}" wx:key="other_id"
+        bindtap="e => wx.navigateTo({ url: '/pages/chat-detail/chat-detail?userId=' + item.other_id + '&userName=' + item.nickname })">
+    <image class="avatar" src="{{item.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="info">
+      <view class="name">{{item.nickname}} <text wx:if="{{item.verify_status === 'approved'}}" class="verified">✅</text></view>
+      <view class="preview">{{item.last_content}}</view>
+    </view>
+    <view class="meta">
+      <view class="time">{{item.last_time}}</view>
+      <view class="badge" wx:if="{{item.unread_count > 0}}">{{item.unread_count}}</view>
+    </view>
+  </view>
+  <empty-state wx:if="{{!loading && conversations.length === 0}}" text="暂无消息" icon="💬" />
+</view>

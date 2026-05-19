@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="section">
+    <input class="input" placeholder="学校名称（必填）" value="{{school}}" bindinput="e => school = e.detail.value" />
+  </view>
+  <view class="section">
+    <input class="input" placeholder="学号（必填）" value="{{studentId}}" bindinput="e => studentId = e.detail.value" />
+  </view>
+  <view class="section">
+    <view class="upload-area" bindtap="onChooseImage">
+      <image wx:if="{{verifyImage}}" src="{{verifyImage}}" mode="aspectFill" />
+      <view wx:else class="placeholder">📷 点击上传学生证/校园卡照片</view>
+    </view>
+  </view>
+  <view class="submit-area">
+    <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">提交审核</button>
+  </view>
+</view>
