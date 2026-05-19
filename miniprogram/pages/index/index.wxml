@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="search-bar" bindtap="onSearchTap">
+    <view class="search-input">🔍 搜索校园二手好物</view>
+  </view>
+
+  <scroll-view class="category-bar" scroll-x>
+    <view class="category-item {{activeCategory === item.id ? 'active' : ''}}"
+          wx:for="{{categories}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onCategoryTap">
+      <text>{{item.icon}} {{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="waterfall" wx:if="{{goodsList.length > 0}}">
+    <view class="column">
+      <block wx:for="{{goodsList}}" wx:key="id" wx:if="{{index % 2 === 0}}">
+        <goods-card goods="{{item}}" />
+      </block>
+    </view>
+    <view class="column">
+      <block wx:for="{{goodsList}}" wx:key="id" wx:if="{{index % 2 === 1}}">
+        <goods-card goods="{{item}}" />
+      </block>
+    </view>
+  </view>
+
+  <empty-state wx:if="{{!loading && goodsList.length === 0}}" text="还没有商品，快去发布吧~" icon="📦" />
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && goodsList.length > 0}}">— 已经到底了 —</view>
+</view>

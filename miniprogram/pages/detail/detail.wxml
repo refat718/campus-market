@@ -1,0 +1,65 @@
+<view class="container" wx:if="{{goods}}">
+  <swiper class="swiper" indicator-dots>
+    <swiper-item wx:for="{{goods.images}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFill" class="swiper-img" data-index="{{index}}" bindtap="previewImage" />
+    </swiper-item>
+  </swiper>
+
+  <view class="section">
+    <view class="price-row">
+      <text class="price">¥{{goods.price}}</text>
+      <text class="original-price" wx:if="{{goods.original_price}}">¥{{goods.original_price}}</text>
+    </view>
+    <view class="title">{{goods.title}}</view>
+    <view class="meta-row">
+      <text class="tag">{{goods.category_name}}</text>
+      <text class="tag">{{goods.condition}}</text>
+      <text class="meta">{{goods.view_count}}次浏览</text>
+      <text class="meta">{{goods.created_at}}</text>
+    </view>
+  </view>
+
+  <view class="section seller-card">
+    <image class="avatar" src="{{goods.seller_avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="seller-info">
+      <view class="name">{{goods.seller_name}}</view>
+      <view class="verified" wx:if="{{goods.seller_verified === 'approved'}}">✅ 已认证 {{goods.seller_school}}</view>
+    </view>
+    <button class="chat-btn" bindtap="onChat">私聊</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">商品描述</view>
+    <view class="desc">{{goods.description || '卖家什么都没写...'}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">留言 ({{comments.length}})</view>
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <image class="comment-avatar" src="{{item.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <view class="comment-body">
+          <view class="comment-name">{{item.nickname}}</view>
+          <view class="comment-text">{{item.content}}</view>
+          <view class="comment-time">{{item.created_at}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="comment-input-row">
+      <input class="comment-input" placeholder="写留言..." value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="onSendComment" />
+      <button class="send-btn" bindtap="onSendComment">发送</button>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="action {{favorited ? 'active' : ''}}" bindtap="onToggleFavorite">
+      <text>{{favorited ? '⭐' : '☆'}}</text>
+      <text>{{favorited ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="action" bindtap="onChat">
+      <text>💬</text>
+      <text>私聊</text>
+    </view>
+    <button class="want-btn" bindtap="onChat">我想要</button>
+  </view>
+</view>

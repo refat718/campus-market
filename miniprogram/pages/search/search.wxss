@@ -1,0 +1,7 @@
+.container { padding:12px; }
+.search-header { display:flex; gap:8px; margin-bottom:12px; }
+.search-input { flex:1; background:#fff; border-radius:8px; padding:10px 12px; font-size:14px; }
+.search-btn { width:60px; background:#07c160; color:#fff; border-radius:8px; font-size:14px; line-height:36px; padding:0; }
+.waterfall { display:flex; gap:8px; }
+.column { flex:1; }
+.loading { text-align:center; padding:16px; color:#ccc; }
